@@ -1,10 +1,12 @@
-import { useContext, useState, useRef } from "react";
+import { useContext, useRef } from "react";
 import { ProductContext } from "../context/ProductContext";
+import { useInput } from "../hooks/useInput";
+import "./ProductForms.css";
 
 const ProductForm = () => {
-  const [nombre, setNombre] = useState("");
-  const [precio, setPrecio] = useState(0);
-  const [cantidad, setCantidad] = useState(0);
+  const nombre = useInput("");
+  const precio = useInput(0);
+  const cantidad = useInput(0);
 
   const { handleAddProduct } = useContext(ProductContext);
 
@@ -15,10 +17,15 @@ const ProductForm = () => {
   // console.log({ id: crypto.randomUUID(), nombre, precio, cantidad });
 
   const handleAdd = () => {
-    handleAddProduct({ id: crypto.randomUUID(), nombre, precio, cantidad });
-    setNombre("");
-    setPrecio(0);
-    setCantidad(0);
+    handleAddProduct({
+      id: crypto.randomUUID(),
+      nombre: nombre.value,
+      precio: precio.value,
+      cantidad: cantidad.value,
+    });
+    nombre.reset();
+    precio.reset();
+    cantidad.reset();
 
     totalPrductRef.current = totalPrductRef.current + 1;
     console.log(
@@ -29,27 +36,35 @@ const ProductForm = () => {
   };
 
   return (
-    <div>
+    <div className="product-form card">
       <input
+        className="input product-form__input"
         ref={inputRef}
         type="text"
         placeholder="Nombre del producto"
-        value={nombre}
-        onChange={(event) => setNombre(event.target.value)}
+        value={nombre.value}
+        onChange={nombre.handleChange}
       />
       <input
+        className="input product-form__input"
         type="number"
         placeholder="Precio"
-        value={precio}
-        onChange={(event) => setPrecio(event.target.value)}
+        value={precio.value}
+        onChange={precio.handleChange}
       />
       <input
+        className="input product-form__input"
         type="number"
         placeholder="Cantidad"
-        value={cantidad}
-        onChange={(event) => setCantidad(event.target.value)}
+        value={cantidad.value}
+        onChange={cantidad.handleChange}
       />
-      <button onClick={handleAdd}>Agregar</button>
+      <button
+        className="btn btn--acento product-form__submit"
+        onClick={handleAdd}
+      >
+        Agregar
+      </button>
     </div>
   );
 };

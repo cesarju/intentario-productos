@@ -3,10 +3,9 @@
 Reglas para crear o modificar estilos en este proyecto (React + Vite, CSS plano).
 Sirve para cualquier persona o asistente de IA.
 
-**Diseño de referencia:** inspirado en los principios de [Adobe Spectrum](https://spectrum.adobe.com/)
-(tokens en capas, escala de 4px, botones redondeados, foco visible) con una paleta
-propia de tonos tierra. No se copian logos, fuentes ni componentes de Adobe:
-solo se toman sus principios.
+**Diseño de referencia:** inspirado en [Expense Tracker Mobile App (Dribbble)](https://dribbble.com/shots/27712728-Expense-Tracker-Mobile-App).
+Se toman principios visuales de alto contraste, tarjetas suaves y jerarquía clara,
+adaptados al JSX actual del proyecto.
 
 ## 1. Alcance (obligatorio)
 
@@ -36,11 +35,11 @@ solo se toman sus principios.
 > Importante: en Vite, importar un `.css` en un componente **no lo aísla**; todas las
 > clases son globales. Por eso usamos nombres BEM con el nombre del componente.
 
-## 3. Tokens de diseño (en capas, como Spectrum)
+## 3. Tokens de diseño (en capas)
 
-Spectrum organiza los valores en capas. Aquí usamos dos:
+Organizamos los valores en capas. Aquí usamos dos:
 
-1. **Primitivos**: la paleta cruda (`--crema`, `--mostaza`...). Dicen _qué color es_.
+1. **Primitivos**: la paleta cruda (`--durazno`, `--coral`...). Dicen _qué color es_.
 2. **Semánticos**: el uso (`--color-fondo`, `--color-acento`...). Dicen _para qué sirve_.
 
 **Regla:** los componentes **solo usan tokens semánticos**, nunca primitivos.
@@ -48,71 +47,70 @@ Así, para cambiar el tema basta con reasignar los semánticos en `:root`.
 
 ### Paleta
 
-| Primitivo   | Hex       | Rol principal                                         |
-| ----------- | --------- | ----------------------------------------------------- |
-| `--crema`   | `#F2E8CF` | Fondo de la página                                    |
-| `--mostaza` | `#E1AD01` | Acento: acción principal (botón "Agregar", "Comprar") |
-| `--olivo`   | `#8A9A5B` | Éxito / información positiva (solo fondos y bordes)   |
-| `--cafe`    | `#6B4226` | Texto secundario, bordes de inputs, foco, hover       |
-| `--carbon`  | `#2E2E2E` | Texto principal y títulos                             |
+| Primitivo     | Hex       | Rol principal                                      |
+| ------------- | --------- | -------------------------------------------------- |
+| `--durazno`   | `#FFCF9C` | Fondo principal de la app                          |
+| `--coral`     | `#FF8C6B` | Superficies cálidas, badges e información positiva |
+| `--terracota` | `#E8543F` | Acción de riesgo o énfasis fuerte                  |
+| `--uva`       | `#7C3F82` | Acción principal y foco                            |
+| `--noche`     | `#2C2153` | Texto principal, títulos y contraste alto          |
 
 Colores derivados (necesarios para contraste o estados, fuera de la paleta base):
 
-| Primitivo          | Hex       | Por qué existe                                                          |
-| ------------------ | --------- | ----------------------------------------------------------------------- |
-| `--crema-claro`    | `#FFFBF2` | Superficie de tarjetas sobre el fondo crema                             |
-| `--mostaza-oscuro` | `#C79800` | Hover del botón acento                                                  |
-| `--olivo-oscuro`   | `#5C6838` | Texto de éxito (el olivo base no tiene contraste suficiente como texto) |
-| `--rojo`           | `#A4302A` | Acciones destructivas ("Eliminar"); la paleta no tiene rojo             |
+| Primitivo            | Hex       | Por qué existe                                                             |
+| -------------------- | --------- | -------------------------------------------------------------------------- |
+| `--durazno-claro`    | `#FFF7EE` | Superficies de tarjetas sobre el fondo                                     |
+| `--uva-oscuro`       | `#5E2F63` | Hover del botón acento para mantener contraste con texto blanco            |
+| `--terracota-oscuro` | `#C94E3C` | Variante destructiva accesible con texto blanco                            |
+| `--blanco`           | `#FFFFFF` | Texto sobre fondos oscuros (`--uva`, `--uva-oscuro`, `--terracota-oscuro`) |
 
 ### Contraste (WCAG AA: 4.5:1 texto normal, 3:1 texto grande y bordes)
 
-| Combinación                         | Contraste | Uso                            |
-| ----------------------------------- | --------- | ------------------------------ |
-| `--carbon` sobre `--crema`          | 11.1:1 ✅ | Texto principal                |
-| `--cafe` sobre `--crema`            | 7.1:1 ✅  | Texto secundario               |
-| `--carbon` sobre `--mostaza`        | 6.6:1 ✅  | Texto de botón acento          |
-| `--carbon` sobre `--mostaza-oscuro` | 5.1:1 ✅  | Hover del botón acento         |
-| `--olivo-oscuro` sobre `--crema`    | 4.9:1 ✅  | Texto de éxito                 |
-| blanco sobre `--rojo`               | 6.9:1 ✅  | Botón eliminar                 |
-| blanco sobre `--mostaza`            | 2.3:1 ❌  | **No usar**                    |
-| `--mostaza` sobre `--crema`         | 1.7:1 ❌  | **No usar como texto**         |
-| `--carbon` sobre `--olivo`          | 4.4:1 ⚠️  | Solo texto grande o en negrita |
+| Combinación                           | Contraste | Uso                                    |
+| ------------------------------------- | --------- | -------------------------------------- |
+| `--noche` sobre `--durazno`           | 10.1:1 ✅ | Texto principal                        |
+| `--uva` sobre `--durazno`             | 5.1:1 ✅  | Texto secundario con carácter          |
+| `--noche` sobre `--coral`             | 6.4:1 ✅  | Texto sobre badges o superficies coral |
+| `--blanco` sobre `--uva`              | 7.3:1 ✅  | Botón acento                           |
+| `--blanco` sobre `--uva-oscuro`       | 9.4:1 ✅  | Hover del botón acento                 |
+| `--blanco` sobre `--terracota-oscuro` | 4.5:1 ✅  | Botón eliminar                         |
+| `--blanco` sobre `--terracota`        | 3.6:1 ❌  | **No usar para texto normal**          |
+| `--terracota` sobre `--durazno`       | 2.5:1 ❌  | **No usar como texto**                 |
+| `--noche` sobre `--terracota`         | 4.0:1 ⚠️  | Solo texto grande o en negrita         |
 
 ### Código de los tokens (`src/index.css`)
 
 ```css
 :root {
   /* ===== 1. Primitivos (paleta) ===== */
-  --crema: #f2e8cf;
-  --crema-claro: #fffbf2;
-  --mostaza: #e1ad01;
-  --mostaza-oscuro: #c79800;
-  --olivo: #8a9a5b;
-  --olivo-oscuro: #5c6838;
-  --cafe: #6b4226;
-  --carbon: #2e2e2e;
-  --rojo: #a4302a;
+  --durazno: #ffcf9c;
+  --durazno-claro: #fff7ee;
+  --coral: #ff8c6b;
+  --terracota: #e8543f;
+  --terracota-oscuro: #c94e3c;
+  --uva: #7c3f82;
+  --uva-oscuro: #5e2f63;
+  --noche: #2c2153;
   --blanco: #ffffff;
 
   /* ===== 2. Semánticos (usar estos en los componentes) ===== */
-  --color-fondo: var(--crema);
-  --color-superficie: var(--crema-claro);
-  --color-texto: var(--carbon);
-  --color-texto-suave: var(--cafe);
-  --color-acento: var(--mostaza);
-  --color-acento-hover: var(--mostaza-oscuro);
-  --color-texto-sobre-acento: var(--carbon);
-  --color-exito: var(--olivo);
-  --color-exito-texto: var(--olivo-oscuro);
-  --color-peligro: var(--rojo);
+  --color-fondo: var(--durazno);
+  --color-superficie: var(--durazno-claro);
+  --color-texto: var(--noche);
+  --color-texto-suave: var(--uva);
+  --color-acento: var(--uva);
+  --color-acento-hover: var(--uva-oscuro);
+  --color-texto-sobre-acento: var(--blanco);
+  --color-exito: var(--coral);
+  --color-exito-texto: var(--noche);
+  --color-peligro: var(--terracota-oscuro);
   --color-texto-sobre-peligro: var(--blanco);
-  --color-borde: rgb(107 66 38 / 0.2); /* café al 20%: tarjetas, separadores */
-  --color-borde-fuerte: var(--cafe); /* inputs y botón secundario */
-  --color-foco: var(--cafe);
+  --color-borde: rgb(44 33 83 / 0.2); /* noche al 20%: tarjetas, separadores */
+  --color-borde-fuerte: var(--noche); /* inputs y botón secundario */
+  --color-foco: var(--uva);
 
   /* ===== Tipografía ===== */
-  /* Spectrum usa Adobe Clean (licenciada). Alternativa libre: Source Sans 3. */
+  /* Referencia visual mobile; mantenemos fuente libre y legible. */
   --fuente:
     "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --texto-sm: 0.875rem; /* 14px */
@@ -126,7 +124,7 @@ Colores derivados (necesarios para contraste o estados, fuera de la paleta base)
   --interlineado: 1.5;
   --interlineado-titulo: 1.3;
 
-  /* ===== Espaciado: múltiplos de 4px (como Spectrum) ===== */
+  /* ===== Espaciado: múltiplos de 4px ===== */
   --espacio-xs: 0.25rem; /* 4px  */
   --espacio-sm: 0.5rem; /* 8px  */
   --espacio-md: 1rem; /* 16px */
@@ -143,7 +141,7 @@ Colores derivados (necesarios para contraste o estados, fuera de la paleta base)
   --radio-sm: 4px;
   --radio: 8px;
   --radio-lg: 16px;
-  --radio-pill: 999px; /* botones redondeados tipo Spectrum */
+  --radio-pill: 999px; /* botones redondeados */
   --sombra: 0 1px 4px rgb(46 46 46 / 0.12);
   --sombra-hover: 0 4px 12px rgb(46 46 46 / 0.16);
   --transicion: 130ms ease-in-out;
@@ -170,17 +168,17 @@ desde Google Fonts. Si no se carga, se usa la fuente del sistema automáticament
 
 ## 5. Componentes reutilizables (`src/App.css`)
 
-Inspirados en los componentes de Spectrum. Se crean una vez y se reutilizan.
+Inspirados en el estilo visual de la referencia mobile. Se crean una vez y se reutilizan.
 
 | Clase              | Aspecto                                                                           | Uso en el proyecto                 |
 | ------------------ | --------------------------------------------------------------------------------- | ---------------------------------- |
 | `.btn`             | Base: alto `--alto-control`, radio pill, negrita, transición                      | Todos los botones                  |
-| `.btn--acento`     | Fondo mostaza, texto carbón                                                       | "Agregar", "Comprar"               |
-| `.btn--secundario` | Fondo transparente, borde café, texto café                                        | "Mostrar/Ocultar", "+", "-"        |
-| `.btn--peligro`    | Fondo rojo, texto blanco                                                          | "Eliminar"                         |
-| `.input`           | Alto `--alto-control`, borde café 2px, radio `--radio`, fondo superficie          | Inputs del formulario              |
+| `.btn--acento`     | Fondo uva, texto blanco                                                           | "Agregar", "Comprar"               |
+| `.btn--secundario` | Fondo transparente, borde noche, texto noche                                      | "Mostrar/Ocultar", "+", "-"        |
+| `.btn--peligro`    | Fondo terracota oscuro, texto blanco                                              | "Eliminar"                         |
+| `.input`           | Alto `--alto-control`, borde noche 2px, radio `--radio`, fondo superficie         | Inputs del formulario              |
 | `.card`            | Fondo superficie, borde suave, radio `--radio-lg`, sombra, padding `--espacio-lg` | Resumen, formulario, cada producto |
-| `.badge--exito`    | Fondo olivo, texto carbón en negrita, radio pill                                  | Etiquetas como "En stock"          |
+| `.badge--exito`    | Fondo coral, texto noche en negrita, radio pill                                   | Etiquetas como "En stock"          |
 
 Reglas de estado (obligatorias en todo elemento interactivo):
 
@@ -235,6 +233,8 @@ Ejemplo de base:
 - No usar `!important`.
 
 ## 7. Usar un diseño de referencia
+
+Referencia vigente: [Expense Tracker Mobile App (Dribbble)](https://dribbble.com/shots/27712728-Expense-Tracker-Mobile-App).
 
 Cuando se entregue una nueva referencia (captura, Figma, una web, etc.):
 

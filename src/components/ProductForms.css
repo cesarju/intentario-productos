@@ -1,0 +1,24 @@
+.product-form {
+  display: grid;
+  gap: var(--espacio-md);
+}
+
+.product-form__input {
+  width: 100%;
+}
+
+.product-form__submit {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .product-form {
+    grid-template-columns: 2fr 1fr 1fr auto;
+    align-items: end;
+  }
+
+  .product-form__submit {
+    width: auto;
+    justify-self: end;
+  }
+}

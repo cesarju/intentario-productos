@@ -1,0 +1,20 @@
+.product-summary {
+  display: grid;
+  gap: var(--espacio-md);
+}
+
+.product-summary__title {
+  font-size: var(--texto-lg);
+  color: var(--color-texto);
+}
+
+.product-summary__total {
+  color: var(--color-texto-suave);
+  font-weight: var(--peso-negrita);
+}
+
+.product-summary__value {
+  color: var(--color-texto);
+  font-size: var(--texto-lg);
+  font-weight: var(--peso-negrita);
+}

@@ -7,8 +7,8 @@ Guarda aquí las imágenes o enlaces del diseño que quieres seguir.
 
 ## Enlaces
 
-- [Adobe Spectrum](https://spectrum.adobe.com/): principios de diseño (tokens, espaciado, componentes).
+- [Dribbble](https://dribbble.com/shots/27712728-Expense-Tracker-Mobile-App): principios de diseño (tokens, espaciado, componentes).
 
 ## Paleta del proyecto
 
-`#F2E8CF` crema · `#E1AD01` mostaza · `#8A9A5B` olivo · `#6B4226` café · `#2E2E2E` carbón
+#FFCF9C, #FF8C6B, #E8543F, #7C3F82, #2C2153

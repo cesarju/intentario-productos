@@ -1,0 +1,108 @@
+:root {
+  /* ===== 1. Primitivos (paleta) ===== */
+  --durazno: #ffcf9c;
+  --durazno-claro: #fff7ee;
+  --coral: #ff8c6b;
+  --terracota: #e8543f;
+  --terracota-oscuro: #c94e3c;
+  --uva: #7c3f82;
+  --uva-oscuro: #5e2f63;
+  --noche: #2c2153;
+  --blanco: #ffffff;
+
+  /* ===== 2. Semanticos ===== */
+  --color-fondo: var(--durazno);
+  --color-superficie: var(--durazno-claro);
+  --color-texto: var(--noche);
+  --color-texto-suave: var(--uva);
+  --color-acento: var(--uva);
+  --color-acento-hover: var(--uva-oscuro);
+  --color-texto-sobre-acento: var(--blanco);
+  --color-exito: var(--coral);
+  --color-exito-texto: var(--noche);
+  --color-peligro: var(--terracota-oscuro);
+  --color-texto-sobre-peligro: var(--blanco);
+  --color-borde: rgb(44 33 83 / 0.2);
+  --color-borde-fuerte: var(--noche);
+  --color-foco: var(--uva);
+
+  /* ===== Tipografia ===== */
+  --fuente:
+    "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --texto-sm: 0.875rem;
+  --texto-md: 1rem;
+  --texto-lg: 1.25rem;
+  --texto-xl: 1.75rem;
+  --texto-2xl: 2.25rem;
+  --peso-normal: 400;
+  --peso-negrita: 700;
+  --peso-titulo: 800;
+  --interlineado: 1.5;
+  --interlineado-titulo: 1.3;
+
+  /* ===== Escala espacial ===== */
+  --espacio-xs: 0.25rem;
+  --espacio-sm: 0.5rem;
+  --espacio-md: 1rem;
+  --espacio-lg: 1.5rem;
+  --espacio-xl: 2rem;
+  --espacio-2xl: 3rem;
+
+  /* ===== Controles ===== */
+  --alto-control: 2.5rem;
+
+  /* ===== Bordes y elevacion ===== */
+  --borde: 1px;
+  --borde-control: 2px;
+  --radio-sm: 4px;
+  --radio: 8px;
+  --radio-lg: 16px;
+  --radio-pill: 999px;
+  --sombra: 0 1px 4px rgb(46 46 46 / 0.12);
+  --sombra-hover: 0 4px 12px rgb(46 46 46 / 0.16);
+  --transicion: 130ms ease-in-out;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente);
+  font-size: var(--texto-md);
+  font-weight: var(--peso-normal);
+  line-height: var(--interlineado);
+  color: var(--color-texto);
+  background:
+    radial-gradient(
+      circle at top right,
+      rgb(255 140 107 / 0.3),
+      transparent 45%
+    ),
+    linear-gradient(165deg, var(--color-fondo), #ffd8b0);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: var(--interlineado-titulo);
+}
+
+button,
+input {
+  font: inherit;
+}
