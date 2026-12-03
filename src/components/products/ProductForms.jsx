@@ -1,6 +1,6 @@
 import { useContext, useRef } from "react";
-import { ProductContext } from "../context/ProductContext";
-import { useInput } from "../hooks/useInput";
+import { ProductContext } from "../../context/ProductContext";
+import { useInput } from "../../hooks/useInput";
 import "./ProductForms.css";
 
 const ProductForm = () => {

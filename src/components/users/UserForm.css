@@ -1,0 +1,47 @@
+.user-form {
+  display: grid;
+  gap: var(--espacio-md);
+  width: 100%;
+  max-width: var(--ancho-formulario);
+}
+
+/* Etiqueta arriba del campo */
+.user-form__field {
+  display: grid;
+  gap: var(--espacio-xs);
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-negrita);
+  color: var(--color-texto);
+}
+
+.user-form__field .input {
+  font-weight: var(--peso-normal);
+  font-size: var(--texto-md);
+}
+
+.user-form__select {
+  cursor: pointer;
+}
+
+/* Error justo debajo del campo nombre */
+.user-form__error {
+  margin-top: calc(var(--espacio-sm) * -1);
+  font-size: var(--texto-sm);
+  color: var(--color-peligro);
+}
+
+.user-form__hint {
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+}
+
+.user-form__submit {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .user-form__submit {
+    width: auto;
+    justify-self: start;
+  }
+}

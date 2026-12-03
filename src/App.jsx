@@ -1,10 +1,13 @@
 import "./App.css";
-import ProductForm from "./components/ProductForms";
-import ProductList from "./components/ProductList";
+import ProductForm from "./components/products/ProductForms";
+import ProductList from "./components/products/ProductList";
 import { ProductPrivider } from "./context/ProductProvider";
-import { ProductSummary } from "./components/ProductSummary";
+import { ProductSummary } from "./components/products/ProductSummary";
 import { useCounter } from "./hooks/useCouter";
-// import { ClaseUseEffect } from "./components/ClaseUseEffect";
+import { UserForm } from "./components/users/UserForm";
+import { UserList } from "./components/users/UserList";
+import { UserProvider } from "./context/UserProvider";
+// import { ClaseUseEffect } from "./components/examples/ClaseUseEffect";
 
 function App() {
   const [count, increment] = useCounter();
@@ -12,6 +15,13 @@ function App() {
   return (
     <>
       <ProductPrivider>
+        <UserProvider>
+          <section className="app__users">
+            <h2 className="app__title app__users-title">Usuarios</h2>
+            <UserForm />
+            <UserList />
+          </section>
+        </UserProvider>
         <main className="app">
           <h1 className="app__title">Inventario de productos</h1>
 

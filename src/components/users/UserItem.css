@@ -1,0 +1,35 @@
+.user-item {
+  display: grid;
+  gap: var(--espacio-sm);
+  transition: box-shadow var(--transicion);
+}
+
+.user-item:hover {
+  box-shadow: var(--sombra-hover);
+}
+
+.user-item__name {
+  font-size: var(--texto-lg);
+  font-weight: var(--peso-negrita);
+  color: var(--color-texto);
+}
+
+.user-item__email {
+  color: var(--color-texto-suave);
+  overflow-wrap: anywhere; /* correos largos no rompen la tarjeta */
+}
+
+.user-item__role {
+  justify-self: start;
+}
+
+.user-item__action {
+  margin-top: var(--espacio-sm);
+  justify-self: stretch;
+}
+
+@media (min-width: 768px) {
+  .user-item__action {
+    justify-self: end;
+  }
+}

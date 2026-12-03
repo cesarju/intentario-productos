@@ -1,5 +1,5 @@
 .app {
-  width: min(100% - (var(--espacio-md) * 2), 72rem);
+  width: min(100% - (var(--espacio-md) * 2), var(--ancho-contenedor));
   margin-inline: auto;
   padding: var(--espacio-xl) 0 var(--espacio-2xl);
   display: grid;
@@ -15,7 +15,17 @@
 .app__subtitle {
   font-size: var(--texto-lg);
   font-weight: var(--peso-negrita);
-  color: var(--color-texto-suave);
+  color: var(--color-destacado);
+}
+
+/* Sección de usuarios: mismo ancho que .app; en escritorio, formulario y lista lado a lado */
+.app__users {
+  width: min(100% - (var(--espacio-md) * 2), var(--ancho-contenedor));
+  margin-inline: auto;
+  padding-top: var(--espacio-xl);
+  display: grid;
+  gap: var(--espacio-lg);
+  align-items: start;
 }
 
 .app__section {
@@ -86,7 +96,7 @@
 }
 
 .btn--secundario:hover {
-  background-color: rgb(255 255 255 / 0.5);
+  background-color: var(--color-hover-suave);
 }
 
 .btn--peligro {
@@ -95,7 +105,7 @@
 }
 
 .btn--peligro:hover {
-  background-color: var(--terracota);
+  background-color: var(--color-peligro-hover);
 }
 
 .input {
@@ -133,8 +143,35 @@
   font-weight: var(--peso-negrita);
 }
 
+.badge--info {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2rem;
+  padding: 0 var(--espacio-md);
+  border-radius: var(--radio-pill);
+  background-color: var(--color-info);
+  color: var(--color-info-texto);
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-negrita);
+}
+
 @media (min-width: 768px) {
   .app {
     padding-top: var(--espacio-2xl);
+  }
+
+  .app__users {
+    padding-top: var(--espacio-2xl);
+  }
+}
+
+@media (min-width: 1024px) {
+  .app__users {
+    grid-template-columns: var(--ancho-formulario) 1fr;
+  }
+
+  .app__users-title {
+    grid-column: 1 / -1;
   }
 }

@@ -1,7 +1,7 @@
 import { useContext } from "react";
-import { ProductContext } from "../context/ProductContext";
+import { ProductContext } from "../../context/ProductContext";
 import "./ProductItem.css";
-import { useCounter } from "../hooks/useCouter";
+import { useCounter } from "../../hooks/useCouter";
 
 const ProductItem = ({ product, isEdit }) => {
   const [count, increment, decrement] = useCounter(1);

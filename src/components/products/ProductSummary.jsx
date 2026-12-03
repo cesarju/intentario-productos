@@ -1,5 +1,5 @@
 import { useContext, useState, useMemo } from "react";
-import { ProductContext } from "../context/ProductContext";
+import { ProductContext } from "../../context/ProductContext";
 import "./ProductSummary.css";
 
 export const ProductSummary = () => {

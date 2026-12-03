@@ -1,6 +1,6 @@
 import { useContext } from "react";
 import ProductItem from "./ProductItem";
-import { ProductContext } from "../context/ProductContext";
+import { ProductContext } from "../../context/ProductContext";
 import "./ProductList.css";
 
 const ProductList = ({ isEdit }) => {

@@ -1,0 +1,15 @@
+/* Grilla responsiva: una columna en móvil, más columnas si hay espacio */
+.user-list {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(var(--ancho-tarjeta-min), 1fr)
+  );
+  gap: var(--espacio-md);
+}
+
+.user-list__empty {
+  padding: var(--espacio-xl) var(--espacio-md);
+  text-align: center;
+  color: var(--color-texto-suave);
+}
