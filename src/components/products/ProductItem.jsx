@@ -2,6 +2,7 @@ import { useContext } from "react";
 import { ProductContext } from "../../context/ProductContext";
 import "./ProductItem.css";
 import { useCounter } from "../../hooks/useCouter";
+import { Link } from "react-router";
 
 const ProductItem = ({ product, isEdit }) => {
   const [count, increment, decrement] = useCounter(1);
@@ -34,6 +35,8 @@ const ProductItem = ({ product, isEdit }) => {
           </button>
         </div>
       )}
+
+      <Link to={`/inventario/${product.id}`}>Ver detalle</Link>
 
       {isEdit ? (
         <button
